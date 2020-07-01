@@ -2,7 +2,7 @@
 
 Для запуска может использоваться файл cifar_classification.py или notebook в Google Colab (https://colab.research.google.com/drive/1512z0Evkd7FCCUXX1BchJ0WPhYEmsmj2?usp=sharing)
 
-
+## Baseline
 В качестве baseline системы была выбрана CNN сеть, состоящая из нескольких блоков VGG сети. 
 То есть блоки вида Conv2d->ReLU->Conv2d->ReLU->MaxPool, для классификации используются 2 линейных слоя с ReLU активацией.
 Реализация модели: nn/cnn.py, конфигурационыый файл с настройками: configs/cnn.json
@@ -14,4 +14,9 @@
 | [16]         |     0.282      |      0.255    |
 | [16, 32]     |                |               |
 
-
+## Альтернативные архитектуры
+В качестве альтернативной архитектуры рассматривалась ResNet18
+| Model params | Train Accuracy | Test Accuracy |
+|--------------|----------------|---------------|
+| orig ResNet18|     0.74       |      0.377    |
+|      |                |               |
