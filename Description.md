@@ -13,7 +13,9 @@
 | Model params | Train Accuracy | Test Accuracy | Details |
 |--------------|----------------|---------------|---------------|
 | [16]         |     0.635      |      0.365    | constant lr = 0.01, 100 epochs, batch_size = 256 |
-| [32]     |     0.738      |   0.395       |
+| [32]     |     0.738      |   0.395       | constant lr = 0.01, 100 epochs, batch_size = 256 |
+| [16, 32]     |     0.668      |   0.398       | constant lr = 0.01, 100 epochs, batch_size = 256|
+| [16, 32, 64]     |     0.65      |   0.415       | constant lr = 0.01, 100 epochs, batch_size = 256|
 
 ## Альтернативные архитектуры
 В качестве альтернативной архитектуры рассматривалась ResNet18
