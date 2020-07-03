@@ -44,13 +44,13 @@
              ReLU-17                  [-1, 200]               0
            Linear-18                  [-1, 100]          20,100
 ----------------------------------------------------------------
-Total params: 297,180
-Trainable params: 297,180
+Total params: 297,180 
+Trainable params: 297,180 
 Non-trainable params: 0
-
-Input size (MB): 0.01
-Forward/backward pass size (MB): 0.93
-Params size (MB): 1.13
+----------------------------------------------------------------
+Input size (MB): 0.01 
+Forward/backward pass size (MB): 0.93 
+Params size (MB): 1.13 
 Estimated Total Size (MB): 2.08
 ----------------------------------------------------------------
 
