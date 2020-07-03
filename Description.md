@@ -15,7 +15,7 @@
 | [16]         |     0.635      |      0.365    | constant lr = 0.01, 100 epochs, batch_size = 256 |
 | [32]     |     0.738      |   0.395       | constant lr = 0.01, 100 epochs, batch_size = 256 |
 | [16, 32]     |     0.723      |   0.4       | constant lr = 0.01, 100 epochs, batch_size = 256|
-| [16, 32]     |     0.811      |   0.434       | constant lr = 0.01, 100 epochs, batch_size = 256|
+| [32, 64]     |     0.811      |   0.434       | constant lr = 0.01, 100 epochs, batch_size = 256|
 | [16, 32, 64]     |     0.65      |   0.415       | constant lr = 0.01, 100 epochs, batch_size = 256|
 
 ## Альтернативные архитектуры
