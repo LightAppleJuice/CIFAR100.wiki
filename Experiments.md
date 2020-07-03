@@ -53,7 +53,7 @@ Estimated Total Size (MB): 2.08
 
 | Модификации | Train Accuracy | Test Accuracy | Детали |
 |--------------|----------------|---------------|---------------|
-| Аугментация: padding + random crop, random horizontal flip       |     0.      |      0.    | SGD weight decay=1e-4 |
+| Аугментация: padding + random crop, random horizontal flip       |     0.575      |      0.525    | SGD weight decay=1e-4 |
 
 ## Альтернативные архитектуры
 В качестве альтернативной архитектуры с большим числом параметров рассматривалась ResNet18
