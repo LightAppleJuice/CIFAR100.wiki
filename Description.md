@@ -47,12 +47,12 @@
 Total params: 297,180 
 Trainable params: 297,180 
 Non-trainable params: 0
-----------------------------------------------------------------
+
 Input size (MB): 0.01 
 Forward/backward pass size (MB): 0.93 
 Params size (MB): 1.13 
 Estimated Total Size (MB): 2.08
-----------------------------------------------------------------
+
 
 
 | Модификации | Train Accuracy | Test Accuracy | Детали |
