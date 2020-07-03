@@ -1,7 +1,3 @@
-Данный проект содержит некоторые наработки по обучению нейросетевых моделей для для решения задачи CIFAR1000.
-
-Для запуска может использоваться файл cifar_classification.py или notebook в Google Colab (https://colab.research.google.com/drive/1512z0Evkd7FCCUXX1BchJ0WPhYEmsmj2?usp=sharing)
-
 ## Baseline
 В качестве baseline системы была выбрана CNN сеть, состоящая из нескольких блоков VGG сети. 
 То есть блоки вида Conv2d->ReLU->Conv2d->ReLU->MaxPool, для классификации используются 2 линейных слоя с ReLU активацией.
