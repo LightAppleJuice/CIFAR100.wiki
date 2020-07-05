@@ -49,11 +49,13 @@ Forward/backward pass size (MB): 0.93
 Params size (MB): 1.13 
 Estimated Total Size (MB): 2.08
 
+Сеть очень быстро насыщается и происходит переобучение. Для улучшения качества на тестовом датасете предприняты следующие модификации
 
-
-| Модификации | Train Accuracy | Test Accuracy | Детали |
+| Модификации | Train Accuracy | Test Accuracy | Детали | Эффект |
 |--------------|----------------|---------------|---------------|
-| Аугментация: padding + random crop, random horizontal flip       |     0.6193      |      0.542    | 200 epochs |
+| Аугментация: padding + random crop, random horizontal flip       |     0.6193      |      0.542    | 200 epochs | качество на тестовом множетсве выросло, сходится значительно дольше (количество эпох увеличено), переобучение есть|
+| + Dropout перед последним линейным слоем     |     0.6193      |      0.542    | 200 epochs |
+| + BatchNorm после каждого conv     |     ?      |      ?    | 200 epochs |
 
 Что не дало никакого эффекта:
 * SGD weight decay=1e-4
