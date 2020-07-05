@@ -57,6 +57,7 @@ Estimated Total Size (MB): 2.08
 | + SGD weight decay=1e-4     |     -      |     -    | 200 epochs | не дало заметного эффекта|
 | + Dropout перед последним линейным слоем     |     0.6193      |      0.542    | 200 epochs | |
 | + BatchNorm после каждого conv     |     0.658      |      0.576    | 200 epochs | |
+| + SGD nesterov 0.9     |     0.688      |      0.593    | 200 epochs | |
 
 
 ## Альтернативные архитектуры
