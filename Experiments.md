@@ -63,4 +63,7 @@ Estimated Total Size (MB): 2.08
 | Параметры модели | Кол-во параметров | Train Accuracy | Test Accuracy | Детали |
 |--------------|----------------|----------------|---------------|---------------|
 | orig ResNet18| 11 192,244|     0.99       |      0.388    | constant lr = 0.01, 100 epochs, batch_size = 256 |
-| orig ResNet18| 11 192,244|     0.99       |      0.485    | Аугментация: padding + random crop, random horizontal flip  |
+
+| Модификации | Train Accuracy | Test Accuracy | Детали |
+|--------------|----------------|---------------|---------------|
+| Аугментация: padding + random crop, random horizontal flip       |     0.99      |      0.485    | 200 epochs |
