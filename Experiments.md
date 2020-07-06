@@ -59,6 +59,7 @@ Estimated Total Size (MB): 2.08
 | + BatchNorm после каждого conv     |     0.658      |      0.576    | 200 epochs | |
 | + SGD nesterov 0.9     |     0.688      |      0.593    | 200 epochs | |
 | + lr policy: lr*0.1 each 150 epochs    |     0.699      |      0.608    | 400 epochs | |
+| Аугментация: только fancyPCA      |     ?      |      ?    | 200 epochs | замена аугментации, включает все предыдущие модификации|
 
 
 ## Альтернативные архитектуры
