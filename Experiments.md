@@ -62,6 +62,7 @@ Estimated Total Size (MB): 2.08
 | + lr policy: lr*0.1 каждые 150 эпох , всего 400 эпох  | предыдущие эксперименты |     0.699      |      0.608    | заметно улучшение после однократного понижения lr, после второго эффекта не видно| |
 |lr = 0.01, *0.1 после 80, 120, 160 эпохи, всего 300 |Предыдущий экспермент показал улучшение качества после уменьшения lr, возможно слишком поздно, https://arxiv.org/pdf/1708.04552.pdf|0.65|0.61 | | |
 |lr: ReduceLROnPlateau, 300 эпох |попытки найти оптимальную политику|0.6589|0.593|уменьшение lr на 159 (1.0e-03) и 224 (1.0e-04). Не лучше фиксированных точек понижения lr| ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/lr_reduce_on_plateau/Accuracy_acc.svg?s=400) ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/lr_reduce_on_plateau/Loss_%7BMean%20loss%7D.svg)|
+|MAxFeatureMap активация для предпоследнего линейного слоя, Dropout 0.75| Maxout сети на этой задаче показываютулучшение + собственный опыт| 0.606 | 0.58 | | |  
 
 
 
