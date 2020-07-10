@@ -52,7 +52,7 @@ Estimated Total Size (MB): 2.08
 Сеть очень быстро насыщается и происходит переобучение. Для улучшения качества на тестовом датасете предприняты следующие модификации
 
 | Модификации | Мотивация| Train Accuracy | Test Accuracy | Детали | Эффект | Графики |
-|--------------|--------------|----------------|---------------|---------------|---------------|--|
+|--------------|--------------|----------------|---------------|---------------|---------------|-----|
 | Аугментация: padding + random crop, random horizontal flip       | Сеть быстро переобучается,аугментация из базовых примеров |     0.663      |      0.515    | 200 epochs | качество на тестовом множетсве выросло, сходится значительно дольше (количество эпох увеличено), переобучение есть| |
 | Аугментация: только fancyPCA | идея посмотреть в сторону других аугментаций. Аугментация аналогична работе ImageNet Classification with Deep Convolutional Neural Networks, но PCA проводится для картинки, а не для обучающего множества.|     0.718      |      0.485    | 200 epochs | Довольно быстро начинает переобучаться| |
 | + SGD weight decay=1e-4     | с целью избежать переобучения |     -      |     -    | 200 epochs | не дало заметного эффекта| |
@@ -61,7 +61,7 @@ Estimated Total Size (MB): 2.08
 | + SGD nesterov 0.9     | для ускорения обучения |     0.688      |      0.593    | 200 epochs | помогло, но тоже не сильно| |
 | + lr policy: lr*0.1 each 150 epochs    | |     0.699      |      0.608    | 400 epochs | заметно улучшение после однократного понижения lr, после второго эффекта не видно| |
 |lr = 0.01, *0.1 after 80, 120, 160 epoch |Предыдущий экспермент показал улучшение качества после уменьшения lr, возможно слишком поздно, https://arxiv.org/pdf/1708.04552.pdf|0.65|0.61|300 epochs| | |
-|lr: ReduceLROnPlateau |попытки найти оптимальную политику|0.6589|0.593|300 epochs|уменьшение lr на 159 (1.0e-03) и 224 (1.0e-04).| ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/lr_reduce_on_plateau/Accuracy_acc.svg) ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/lr_reduce_on_plateau/Loss_%7BMean%20loss%7D.svg)|
+|lr: ReduceLROnPlateau |попытки найти оптимальную политику|0.6589|0.593|300 epochs|уменьшение lr на 159 (1.0e-03) и 224 (1.0e-04).| ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/lr_reduce_on_plateau/Accuracy_acc.svg?s=400) ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/lr_reduce_on_plateau/Loss_%7BMean%20loss%7D.svg)|
 
 
 
