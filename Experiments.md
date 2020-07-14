@@ -66,6 +66,8 @@ Estimated Total Size (MB): 2.08
 |MFM c уменьшенным линейным слоем (размер эмбеддингов уменьшился с 200 до 100)| для чистоты эксперимента | 0.68 | 0.618| прирост на 0.008 в качестве относительно аналогичного теста без mfm| ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/mfm_conv_linear_small/Accuracy_acc.svg) ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/mfm_conv_linear_small/Loss__Mean_loss.svg)| 
 |MFM c уменьшенным линейным слоем + MFM для конволюционных слоев | прирост качества эксперименте с MFM на линейном слое | 0.719 | 0.635| Аналогичное качество при меньшем количестве параметров (359,260), чем с MFM на линейном слое при исходном размере эмбедингов (200), однако качество на обучающем множестве выше. Начальный lr = 0.01.| ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/mfm_conv_linear_small/Accuracy_acc.svg) ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/mfm_conv_linear_small/Loss__Mean_loss.svg)| 
 |MFM для линейного и конволюционных слоев, размер эмбеддингов 200 | сеть с большим размеров эмбеддингов показала лучший результат | | | кол-во параметров (526,260). Начальный lr = 0.01.| ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/mfm_conv_linear/Accuracy_acc_all.svg) ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/mfm_conv_linear/Loss__Mean_loss_all.svg)| 
+|OneCycleLR policy | https://arxiv.org/pdf/1708.07120.pdf демонстрирует прирост на cifar-10 | | | | | 
+
 
 ## Альтернативные архитектуры
 В качестве альтернативной архитектуры с большим числом параметров рассматривалась ResNet18
