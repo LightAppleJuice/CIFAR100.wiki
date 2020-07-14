@@ -51,7 +51,7 @@ Estimated Total Size (MB): 2.08
 
 Сеть очень быстро насыщается и происходит переобучение. Для улучшения качества на тестовом датасете предприняты следующие модификации
 
-| Модификации | Мотивация| Train Accuracy | Test Accuracy | Эффект | Графики(Accuracy&Mean_loss)|
+| Модификации | Мотивация| Train Accuracy | Test Accuracy | Комментарий | Графики(Accuracy&Mean_loss)|
 |--------------|--------------|----------------|---------------|---------------|----|
 | Аугментация v1: padding + random crop, random horizontal flip, 200 epochs | Сеть быстро переобучается,аугментация из базовых примеров |     0.663      |      0.515    | качество на тестовом множетсве выросло, сходится значительно дольше (количество эпох увеличено), переобучение есть| |
 | Аугментация v2: только fancyPCA | идея посмотреть в сторону других аугментаций. Аугментация аналогична работе ImageNet Classification with Deep Convolutional Neural Networks, но PCA проводится для картинки, а не для обучающего множества.|     0.718      |      0.485 | Довольно быстро начинает переобучаться| |
@@ -66,7 +66,7 @@ Estimated Total Size (MB): 2.08
 |MFM c уменьшенным линейным слоем (размер эмбеддингов уменьшился с 200 до 100)| для чистоты эксперимента | 0.68 | 0.618| прирост на 0.008 в качестве относительно аналогичного теста без mfm| ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/mfm_conv_linear_small/Accuracy_acc.svg) ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/mfm_conv_linear_small/Loss__Mean_loss.svg)| 
 |MFM c уменьшенным линейным слоем + MFM для конволюционных слоев | прирост качества эксперименте с MFM на линейном слое | 0.719 | 0.635| Аналогичное качество при меньшем количестве параметров (359,260), чем с MFM на линейном слое при исходном размере эмбедингов (200), однако качество на обучающем множестве выше. Начальный lr = 0.01.| ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/mfm_conv_linear_small/Accuracy_acc.svg) ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/mfm_conv_linear_small/Loss__Mean_loss.svg)| 
 |MFM для линейного и конволюционных слоев, размер эмбеддингов 200 | сеть с большим размеров эмбеддингов показала лучший результат | | | кол-во параметров (526,260). Начальный lr = 0.01.| ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/mfm_conv_linear/Accuracy_acc.svg) ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/mfm_conv_linear/Loss__Mean_loss.svg)| 
-|OneCycleLR policy + dropout 0.7 | https://arxiv.org/pdf/1708.07120.pdf демонстрирует прирост на cifar-10 | 0.798| 0.652| | ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/one_cycle_lr/Accuracy_acc.svg) ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/one_cycle_lr/Loss__Mean_loss.svg) ![LR](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/one_cycle_lr/LR.svg)| 
+|OneCycleLR policy + dropout 0.7 | https://arxiv.org/pdf/1708.07120.pdf демонстрирует прирост на cifar-10 | 0.798| 0.652| Диапазон значений lr был подобран c помощью lr range test как минимальное и максимальное значение, на котором наблюдается снижение loss-а (1e-3 - 2e-2)| ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/one_cycle_lr/Accuracy_acc.svg) ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/one_cycle_lr/Loss__Mean_loss.svg) ![LR](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/one_cycle_lr/LR.svg)| 
 
 
 ## Альтернативные архитектуры
