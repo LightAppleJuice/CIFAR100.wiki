@@ -68,9 +68,11 @@ Estimated Total Size (MB): 2.08
 |MFM для линейного и конволюционных слоев, размер эмбеддингов 200 | сеть с большим размеров эмбеддингов показала лучший результат | 0.776| 0.65| кол-во параметров (526,260). Начальный lr = 0.01.| ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/mfm_conv_linear/Accuracy_acc.svg) ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/mfm_conv_linear/Loss__Mean_loss.svg)| 
 |OneCycleLR policy + dropout 0.7 | https://arxiv.org/pdf/1708.07120.pdf демонстрирует прирост на cifar-10 | 0.798| 0.652| Диапазон значений lr был подобран c помощью lr range test как минимальное и максимальное значение, на котором наблюдается снижение loss-а (1e-5 - 1e-2), всего 500 эпох| ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/one_cycle_lr/Accuracy_acc.svg) ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/one_cycle_lr/Loss__Mean_loss.svg) ![LR](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/one_cycle_lr/LR.svg)| 
 | | В оригинальной статье говорится о супер сходимости и на Cifar-10 получается получить более высокое качество на более ранних эпохах. Дополнительно уточнены границы LR. Диапазон значений lr (1e-5 - 2e-2), 300 эпох|0.757| 0.657| Судя по графикам видно, что loss начинает увеличиваться немного в близи lr = 2e-2, можно сделать меньше в следующих экспериментах, доп эксперименты показали, что при lr < 1e-5 качество на тесте уже не повышается, так что эта граница оптимальна, что согласуется с lr range тестом.| ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/one_cycle_lr_300/Accuracy_acc.svg) ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/one_cycle_lr_300/Loss__Mean_loss_.svg) | 
-|+ avg pooling вместо maxpool на последнем cnn слое|  | 0.7| 0.666| | |
+|+ avg pooling вместо maxpool на последнем cnn слое| avg pooling представляет собой более 'мягкий' вариант пулирования, и оставляет больше информации, есть ощущение, что в данной задаче подойдет лучше | 0.7| 0.666| | |
+|+ avg+max pooling вместо maxpool на последнем cnn слое|  | 0.765| 0.665| | |
+|+ avg pooling вместо всех pool слоев|  | ?| ?| | |
 |+ glob avg pooling |  | ?| ?| | |
-|+ нормализация эмбедингов |  | ?| ?| | |
+|+ нормализация эмбедингов (L-softmax) |  | ?| ?| | |
 | A softmax |  | ?| ?| | |
 | AM softmax |  | ?| ?| | | 
 | D softmax |  | ?| ?| | |
