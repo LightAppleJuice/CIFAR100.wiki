@@ -71,7 +71,7 @@ Estimated Total Size (MB): 2.08
 | | В оригинальной статье говорится о супер сходимости и на Cifar-10 получается получить более высокое качество на более ранних эпохах. Дополнительно уточнены границы LR. Диапазон значений lr (1e-5 - 2e-2), 300 эпох|0.757| 0.657| Судя по графикам видно, что loss начинает увеличиваться немного в близи lr = 2e-2, можно сделать меньше в следующих экспериментах, доп эксперименты показали, что при lr < 1e-5 качество на тесте уже не повышается, так что эта граница оптимальна, что согласуется с lr range тестом.| ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/one_cycle_lr_300/Accuracy_acc.svg) ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/one_cycle_lr_300/Loss__Mean_loss_.svg) | 
 |+ avg pooling вместо maxpool на последнем cnn слое| avg pooling представляет собой более 'мягкий' вариант пулирования, и оставляет больше информации, есть ощущение, что в данной задаче подойдет лучше | 0.7| 0.666| | |
 |+ avg+max pooling вместо maxpool на последнем cnn слое|  | 0.765| 0.665| | |
-|+ avg pooling вместо всех pool слоев|  | ?| ?| | |
+|+ avg pooling вместо всех pool слоев|  | 0.763| 0.672| границы lr подобраны благодаря lr range test-у с учетом тестового множества|![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/mfm_avg_pool/Accuracy_acc.svg) ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/mfm_avg_pool/Loss__Mean_loss.svg) ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/mfm_avg_pool/lr_range_test_mfm_avg_sgd_wd_5e-4_linear.png)|
 |+ glob avg pooling |  | ?| ?| | |
 |+ нормализация эмбедингов (L-softmax) |  | ?| ?| | |
 | A softmax |  | ?| ?| | |
