@@ -81,9 +81,9 @@ Estimated Total Size (MB): 2.08
 
 ## Альтернативные архитектуры
 В качестве альтернативной архитектуры с большим числом параметров рассматривались ResNet:
-### ResNet18 (11M)//
-| Модификации | Train Accuracy | Test Accuracy | Детали | Графики |
-|--------------|----------------|---------------|---------------|---------------|
+### ResNet18 (11M)
+| Модификации | Мотивация| Train Accuracy | Test Accuracy | Комментарий | Графики(Accuracy&Mean_loss)|
+|--------------|--------------|----------------|---------------|---------------|----|
 | orig ResNet18| Baseline|     0.99       |      0.388    | constant lr = 0.01, 100 epochs, batch_size = 256 ||
 | Аугментация: padding + random crop, random horizontal flip       | |    0.99      |      0.485    | 200 эпох. Явные признаки переобучения| |
 | OneCycleLR       | исходя из результатов для CNN|    0.99      |      0.53    | 200 эпох. Явные признаки переобучения| ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/resnet_onecycle/Accuracy_acc.svg) ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/resnet_onecycle/Loss_%7BMean%20loss%7D.svg)|
