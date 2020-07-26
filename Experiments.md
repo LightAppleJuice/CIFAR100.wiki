@@ -99,8 +99,9 @@ Estimated Total Size (MB): 2.08
 | Аугментация: padding + random crop, random horizontal flip + OneCycle     | исходя из предущих результатов |0.682|    0.58      |    200 эпох, увеличенный размер батча 512 | ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/wideresnet_k1_512/Accuracy_acc.svg) ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/wideresnet_k1_512/Loss_batch%20loss.svg) ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/wideresnet_k1_512/LR(1).svg) ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/wideresnet_k1_512/Loss_%7BMean%20loss%7D.svg)|
 | Размер батча 64 | |0.835|    0.674      |    200 эпох| ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/wideresnet_k1_64/Accuracy_acc.svg) ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/wideresnet_k1_64/Loss_%7BMean%20loss%7D.svg) ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/wideresnet_k1_64/Loss_batch%20loss.svg) ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/wideresnet_k1_64/LR.svg)|
 | увеличение количества фильтров wide=4 (4,3M) |Рассмотренным архитектурам не хватает количества параметров для обучения| 0.999|0.751||![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/wide_resnet_k4_64/Accuracy_acc.svg) ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/wide_resnet_k4_64/Loss_%7BMean%20loss%7D.svg) ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/wide_resnet_k4_64/Loss_batch%20loss.svg) ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/wide_resnet_k4_64/LR.svg)|
-| + lsoftmax (margin = 2) |в оригинальной работе по lsoftmax близкая архитектура  количество параметров| 0.95| 0.73| ||
+| + lsoftmax (margin = 2) |в оригинальной работе по lsoftmax близкая архитектура| 0.95| 0.73| ||
 | wide = 6 (9.6M) + lsoftmax (margin = 2) || 0.959| 0.745| ||
 | ResNet18 c ядром первой свертки 3 и без pooling слоя (11.2М) || 0.996| 0.748| ||
-| ResNet18  + mixup || 0.997| 0.768| ||
-| ResNet18  + lsoftmax || 0.959| 0.739| ||
+| ResNet18  + mixup || 0.997| 0.768| 200 эпох, но судя по графикам надо дать еще поучиться||
+| ResNet18  + mixup 300 эпох|| 0.999| 0.775|||
+| ResNet18  + lsoftmax || 0.959| 0.739| не дает ожидаемого прироста в качестве||
