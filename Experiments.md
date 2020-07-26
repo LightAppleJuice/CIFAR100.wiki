@@ -107,4 +107,4 @@ Estimated Total Size (MB): 2.08
 | ResNet18  + mixup 300 эпох|| 0.999| 0.777|||
 | + mixed max+avg pool с обучаемым параметром|0.999| 0.767| |||
 | ResNet18  + lsoftmax || 0.959| 0.739| не дает ожидаемого прироста в качестве||
-| ResNet18  + amsoftmax || | | ||
+| ResNet18  + amsoftmax || 0.999 | 0.733| Аналогично, при этом полученный результат лучше, чем в [Статья](https://www.researchgate.net/publication/337965553_A_New_Loss_Function_for_CNN_Classifier_Based_on_Predefined_Evenly-Distributed_Class_Centroids)||
