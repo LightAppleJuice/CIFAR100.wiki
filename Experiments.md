@@ -90,6 +90,7 @@ Estimated Total Size (MB): 2.08
 | dropout 0.5       |исходя из результатов для CNN|     0.99      |      0.559    | 300 epochs. Не смотря на признаки переобучения сеть продолжает учиться на маленьких lr, те выбор максимального lr неверный, нужен 5e-2|![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/resnet_dp/Accuracy_acc.svg) ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/resnet_dp/Loss_%7BMean%20loss%7D.svg)|
 | dropout 0.7  и корректный диапазон lr     |для борьбы с переобучением|     0.99      |      0.537    | 300 epochs. Переобучение| ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/resnet_dp_07/Accuracy_acc(1).svg) ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/resnet_dp_07/Loss_%7BMean%20loss%7D.svg)|
 | Инициализация сетью, обученной на ImageNet      |Сети, обученнные на таком большом корпусе как ImageNet могут выступать хорошим приближением и использоваться для инициализации|     0.997     |      0.827    |  FC слой замораживался на 10 эпох. lr=1e-3 c понижением в 10 раз каждые 50 эпох | ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/resnet18_pretrained/Accuracy_acc.svg) ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/resnet18_pretrained/Loss_batch%20loss.svg)|
+| Инициализация сетью ResNet34, обученной на ImageNet      |ResNet34 показывает лучшие результаты + опыт из другой области|        |         |  | |
 
 Первые эксперименты с ResNet показывают сильное переобучение, поэтому есть идея попробовать с меньшим количеством параметров, а именно сократить количество фильтров на сверточных слоях. Кроме того, кажется неразумным использовать свертку с ядром 7 для таких маленьких картинок, а также пулинг-слой. Вместо модификаций ResNet18 была рассмотрена ResNet (0.27M параметров) из оригинальной работы (https://arxiv.org/pdf/1512.03385.pdf), предложенная для CIFAR10, а также модифицированная в работе Wide Residual Network (https://arxiv.org/pdf/1605.07146v4.pdf)
 Сеть отличается первым сверточным слоем, отсутствием пулинг-слоя и меньшим числом блоков сверточных слоев.
@@ -101,7 +102,8 @@ Estimated Total Size (MB): 2.08
 | увеличение количества фильтров wide=4 (4,3M) |Рассмотренным архитектурам не хватает количества параметров для обучения| 0.999|0.751||![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/wide_resnet_k4_64/Accuracy_acc.svg) ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/wide_resnet_k4_64/Loss_%7BMean%20loss%7D.svg) ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/wide_resnet_k4_64/Loss_batch%20loss.svg) ![](https://github.com/LightAppleJuice/CIFAR100/blob/master/images/wide_resnet_k4_64/LR.svg)|
 | + lsoftmax (margin = 2) |в оригинальной работе по lsoftmax близкая архитектура| 0.95| 0.73| ||
 | wide = 6 (9.6M) + lsoftmax (margin = 2) || 0.959| 0.745| ||
-| ResNet18 c ядром первой свертки 3 и без pooling слоя (11.2М) || 0.996| 0.748| ||
+| ResNet18 c ядром первой свертки 3 и без pooling слоя (11.2М) | увеличение глубины или ширины WideResNet приводит к большему количеству параметром чем ResNet18, кажется разумных внести модификации уже в нее| 0.996| 0.748| ||
 | ResNet18  + mixup || 0.997| 0.768| 200 эпох, но судя по графикам надо дать еще поучиться||
-| ResNet18  + mixup 300 эпох|| 0.999| 0.775|||
+| ResNet18  + mixup 300 эпох|| 0.999| 0.777|||
+| + mixed max+avg pool с обучаемым параметром|| | |||
 | ResNet18  + lsoftmax || 0.959| 0.739| не дает ожидаемого прироста в качестве||
